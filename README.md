@@ -29,36 +29,60 @@ The output `z` will be `1` at positions where `1010` occurs without overlap.
 
 Example console output:
 Time(ns) Input(x) Output(z)
-20 1 0
-30 0 0
-40 1 0
-50 0 1 <-- 1010 detected
+20         1         0
+30         0         0
+40         1         0
+50         0         1 <-- 1010 detected
 
-🧠 FSM Design (States)
-This FSM uses four states to track progress:
 
-State	Meaning
-A	Idle
-B	Got 1
-C	Got 10
-D	Got 101
+## 🧠 FSM Design (States)
 
-From state D, if next input is 0, output z goes high and FSM resets to A (non-overlapping).
+This FSM uses **four states** to track progress:
 
-✅ Features
-✔️ Simple Mealy FSM with non-overlapping pattern detection
+| State | Meaning  |
+|-------|----------|
+| A     | Idle     |
+| B     | Got `1`  |
+| C     | Got `10` |
+| D     | Got `101`|
 
-✔️ Testbench prints result directly to console
+From **state D**, if the next input is `0`:
+- Output `z` goes **high** for one cycle
+- FSM resets to **A** (non-overlapping detection)
 
-✔️ 100% Verilog-2001 compliant
+---
 
-✔️ Compatible with Icarus Verilog, ModelSim, Vivado XSim
+## ✅ Features
 
-🧰 Tools You Can Use
-Icarus Verilog
+✔️ Simple **Mealy FSM** with non-overlapping pattern detection  
+✔️ Testbench prints result directly to **console**  
+✔️ **100% Verilog-2001 compliant**  
+✔️ Compatible with **Icarus Verilog**, **ModelSim**, **Vivado XSim**
 
-GTKWave
+---
 
-Vivado (XSim)
+## 🧰 Tools You Can Use
 
-ModelSim or QuestaSim
+- **Icarus Verilog** – Compilation & simulation  
+- **GTKWave** – Waveform visualization  
+- **Vivado (XSim)** – FPGA simulation & synthesis  
+- **ModelSim / QuestaSim** – Professional HDL simulation
+
+---
+
+## 📂 File Structure
+├── seq_detector_1010.v # FSM design
+├── tb_seq_detector_1010.v # Testbench with console printing
+├── .gitignore # Ignore sim/temp files
+└── README.md # Project documentation
+
+## How It Works
+1. The input sequence is read **bit by bit** with each clock cycle.
+2. The FSM changes states based on the incoming bit and the previously matched bits.
+3. When the full sequence is detected, the output is set **high (1)** for one clock cycle.
+
+## Applications
+- Data stream pattern recognition.
+- Communication protocol monitoring.
+- Embedded systems and FPGA design.
+
