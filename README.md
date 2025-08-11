@@ -28,11 +28,12 @@ Given input stream: `1010101101011000`
 The output `z` will be `1` at positions where `1010` occurs without overlap.
 
 Example console output:
-Time(ns) Input(x) Output(z)
-20         1         0
-30         0         0
-40         1         0
-50         0         1 <-- 1010 detected
+
+| Time(ns) | Input(x) | Output(z)|
+| 20       |  1       |  0       |
+| 30       |  0       |  0       |
+| 40       |  1       |  0       |
+| 50       |  0       |  1       |<-- 1010 detected
 
 
 ## 🧠 FSM Design (States)
@@ -73,7 +74,6 @@ From **state D**, if the next input is `0`:
 ## 📂 File Structure
 ├── seq_detector_1010.v # FSM design
 ├── tb_seq_detector_1010.v # Testbench with console printing
-├── .gitignore # Ignore sim/temp files
 └── README.md # Project documentation
 
 ## How It Works
